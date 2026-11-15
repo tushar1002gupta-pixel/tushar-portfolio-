@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Tushar Gupta — Digital Marketing Executive focused on SEO, paid media, analytics and brand visibility.">
+  <meta name="theme-color" content="#0b1730">
+  <title>Tushar Gupta | Digital Marketing Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--navy:#0b1730;--navy2:#102447;--blue:#3978f6;--sky:#dce9ff;--ink:#17243b;--muted:#64748b;--line:#e6ebf3;--paper:#f7f9fc;--white:#fff;--mint:#dff7ee}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;font-family:"DM Sans",sans-serif;color:var(--ink);background:var(--paper);line-height:1.65}a{color:inherit;text-decoration:none}a:focus-visible,button:focus-visible{outline:3px solid #7da9ff;outline-offset:4px}a.btn:hover,.nav-cta:hover{filter:brightness(1.08);transform:translateY(-1px)}.wrap{width:min(1120px,calc(100% - 44px));margin:auto}
+    header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(16px);border-bottom:1px solid rgba(230,235,243,.85)}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{font-family:Manrope,sans-serif;font-weight:800;letter-spacing:-.04em;font-size:19px}.brand span{color:var(--blue)}nav{display:flex;align-items:center;gap:25px;font-size:13px;font-weight:700;color:#516078}nav a:hover{color:var(--blue)}.nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;padding:12px 19px;background:var(--blue);color:#fff;font-weight:700;font-size:13px;box-shadow:0 8px 22px #3978f62b}.menu{display:none;border:0;background:transparent;font-size:24px}
+    .hero{background:radial-gradient(circle at 82% 18%,#244a87 0,transparent 32%),linear-gradient(125deg,#09152c,#10284d 68%,#0b1c38);color:white;padding:100px 0 92px;overflow:hidden;position:relative}.hero:after{content:"";position:absolute;width:430px;height:430px;border:1px solid #ffffff20;border-radius:50%;right:-100px;bottom:-280px;box-shadow:0 0 0 50px #ffffff08,0 0 0 100px #ffffff05}.hero-grid{display:grid;grid-template-columns:1.35fr .65fr;align-items:center;gap:70px;position:relative;z-index:1}.eyebrow{display:inline-flex;align-items:center;gap:9px;color:#b8d0ff;text-transform:uppercase;letter-spacing:.15em;font-size:11px;font-weight:700}.dot{width:7px;height:7px;border-radius:50%;background:#62e1b1;box-shadow:0 0 0 5px #62e1b122}.hero h1{font:800 clamp(42px,6vw,72px)/1.08 Manrope,sans-serif;letter-spacing:-.055em;margin:22px 0 18px}.hero h1 em{font-style:normal;color:#8fb5ff}.hero p{max-width:630px;color:#c3cee0;font-size:17px;margin:0 0 30px}.hero-actions{display:flex;gap:13px;flex-wrap:wrap}.btn.secondary{background:#ffffff12;border:1px solid #ffffff38;box-shadow:none}.hero-card{justify-self:end;width:min(300px,100%);aspect-ratio:1;border:1px solid #ffffff2b;border-radius:34px;background:linear-gradient(145deg,#ffffff1c,#ffffff08);display:grid;place-items:center;box-shadow:0 30px 80px #0003;transform:rotate(3deg)}.monogram{width:180px;height:180px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#6ca1ff,#244c9b);font:800 62px Manrope,sans-serif;letter-spacing:-.08em;box-shadow:0 20px 50px #0004}.hero-card small{display:block;text-align:center;color:#c7d8f6;margin-top:-38px;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+    .quickfacts{background:#fff;border-bottom:1px solid var(--line)}.facts{display:grid;grid-template-columns:repeat(4,1fr);padding:23px 0}.fact{padding:3px 22px;border-right:1px solid var(--line)}.fact:first-child{padding-left:0}.fact:last-child{border:0}.fact strong{display:block;font:700 14px Manrope}.fact span{font-size:12px;color:var(--muted)}
+    section{padding:88px 0}.section-kicker{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}h2{font:800 clamp(30px,4vw,43px)/1.15 Manrope,sans-serif;letter-spacing:-.045em;margin:10px 0 14px;color:var(--navy)}.lead{color:var(--muted);max-width:690px;margin:0}.about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px;align-items:start}.about-note{background:#eaf1ff;border-radius:22px;padding:28px;color:#29436d}.about-note strong{display:block;font:800 34px Manrope;color:var(--navy);letter-spacing:-.05em}.about-note span{font-size:13px;color:#587098}.about-copy p{color:#526179;margin:0 0 15px}.pill-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}.pill{padding:7px 12px;background:#fff;border:1px solid var(--line);border-radius:999px;font-size:12px;font-weight:700;color:#40516c}
+    .dark-section{background:var(--navy);color:white}.dark-section h2{color:#fff}.dark-section .lead{color:#aebbd0}.timeline{margin-top:38px;display:grid;gap:18px}.role{display:grid;grid-template-columns:190px 1fr;gap:28px;padding:26px 0;border-top:1px solid #ffffff20}.date{font-size:12px;color:#9db8e7;font-weight:700}.role h3{font:700 20px Manrope;margin:0 0 5px}.role .org{color:#b5c2d7;font-size:13px;margin-bottom:12px}.role ul{margin:0;padding-left:18px;color:#d0d9e8;font-size:14px}.role li{margin:5px 0}.training{background:#132b50;border:1px solid #ffffff1c;padding:22px;border-radius:18px;margin-top:8px}.training h3{font:700 17px Manrope;margin:0 0 5px}.training p{margin:0;color:#b8c7dd;font-size:13px}
+    .skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:35px}.skill-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:23px}.skill-icon{width:38px;height:38px;border-radius:12px;background:#eaf1ff;color:var(--blue);display:grid;place-items:center;font-weight:800;margin-bottom:16px}.skill-card h3{font:700 16px Manrope;margin:0 0 9px}.skill-card p{font-size:13px;color:var(--muted);margin:0}.tools{margin-top:28px;padding:24px;border-radius:18px;background:#fff;border:1px solid var(--line)}.tools h3{font:700 15px Manrope;margin:0 0 15px}
+    .projects{background:#eef3fa}.project-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:36px}.project{background:#fff;border:1px solid #e1e8f2;border-radius:20px;padding:26px;display:flex;flex-direction:column;min-height:220px}.project-top{display:flex;justify-content:space-between;gap:12px;align-items:center}.project-tag{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);background:#edf3ff;padding:6px 9px;border-radius:999px}.project h3{font:700 19px Manrope;margin:17px 0 8px}.project p{font-size:13px;color:var(--muted);margin:0}.project .meta{font-size:11px;color:#8090a6;margin-top:auto;padding-top:18px}.project.featured{grid-column:span 2;background:linear-gradient(120deg,#fff,#f4f7ff);border-color:#d8e4fa}
+    .cert-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:34px}.cert{padding:20px;background:#fff;border:1px solid var(--line);border-radius:16px}.cert strong{display:block;font:700 14px Manrope}.cert span{display:block;font-size:12px;color:var(--muted);margin-top:5px}
+    .edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px}.edu{padding:24px;background:#fff;border:1px solid var(--line);border-radius:18px}.edu .year{font-size:11px;font-weight:800;color:var(--blue);letter-spacing:.08em}.edu h3{font:700 17px Manrope;margin:9px 0 5px}.edu p{font-size:13px;color:var(--muted);margin:0}
+    .contact{background:linear-gradient(130deg,#0b1730,#15315b);color:#fff}.contact h2{color:#fff}.contact .lead{color:#c0cce0}.contact-box{margin-top:32px;border:1px solid #ffffff28;background:#ffffff0b;border-radius:22px;padding:30px;display:flex;justify-content:space-between;align-items:center;gap:24px}.contact-links{display:flex;gap:12px;flex-wrap:wrap}.contact-links a{color:#dce8ff;font-size:13px;font-weight:700;border-bottom:1px solid #6e8fc3;padding-bottom:3px}.contact-box .btn{white-space:nowrap}
+    footer{padding:24px 0;background:#081226;color:#91a2bd;font-size:12px}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    @media(max-width:800px){nav{display:none;position:absolute;top:76px;left:0;right:0;background:#fff;padding:18px 22px 24px;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}nav.open{display:flex}.menu{display:block}.nav-cta{display:none}.hero{padding:75px 0}.hero-grid{grid-template-columns:1fr;gap:42px}.hero-card{justify-self:start;width:220px}.profile-photo{width:140px;height:174px}.hero-card small{margin-top:16px}.facts{grid-template-columns:1fr 1fr;gap:18px}.fact:nth-child(2){border:0}.fact:nth-child(3){padding-left:0}.about-grid{grid-template-columns:1fr;gap:28px}.skills-grid,.cert-grid{grid-template-columns:1fr 1fr}.role{grid-template-columns:1fr;gap:8px}.project-grid{grid-template-columns:1fr}.project.featured{grid-column:auto}.contact-box{align-items:flex-start;flex-direction:column}}
+    @media(max-width:520px){.wrap{width:min(100% - 32px,1120px)}section{padding:65px 0}.hero h1{font-size:43px}.hero p{font-size:15px}.facts{grid-template-columns:1fr 1fr}.fact{padding:3px 12px}.skills-grid,.cert-grid,.edu-grid{grid-template-columns:1fr}.contact-box{padding:23px}}
+
+  /* Premium portfolio refinement */
+  :root{--blue:#4b7dff;--paper:#f5f7fb;--line:#e5eaf2}
+  body{letter-spacing:-.01em;background:#f7f9fc}
+  .wrap{width:min(1160px,calc(100% - 52px))}
+  header{background:rgba(250,252,255,.88);box-shadow:0 8px 30px rgba(10,27,55,.035)}
+  .brand{font-size:20px;letter-spacing:-.06em}
+  nav{gap:23px}
+  nav a{position:relative;transition:color .2s ease}
+  nav a:after{content:"";position:absolute;left:0;bottom:-8px;width:0;height:2px;background:var(--blue);transition:width .2s ease}
+  nav a:hover:after{width:100%}
+  .nav-cta,.btn{transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
+  .nav-cta:hover,.btn:hover{box-shadow:0 13px 28px rgba(57,120,246,.25)}
+  .hero{padding:112px 0 104px;background:radial-gradient(ellipse at 76% 12%,rgba(77,130,255,.34),transparent 34%),radial-gradient(ellipse at 8% 100%,rgba(24,87,166,.28),transparent 35%),linear-gradient(118deg,#081329 0%,#10264a 58%,#0c1b37 100%)}
+  .hero:before{content:"";position:absolute;inset:0;opacity:.14;background-image:linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(90deg,black,transparent 85%)}
+  .hero-grid{grid-template-columns:1.18fr .82fr;gap:54px}
+  .eyebrow{padding:9px 13px;border:1px solid #ffffff28;border-radius:999px;background:#ffffff0b;letter-spacing:.12em}
+  .hero h1{font-size:clamp(46px,6.3vw,76px);line-height:1.04;margin:25px 0 20px}
+  .hero h1 em{background:linear-gradient(90deg,#a8c6ff,#6f9cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{font-size:17px;line-height:1.8;color:#d0d9e8;max-width:600px}
+  .hero-actions{gap:14px}
+  .hero-actions .btn{padding:14px 22px}
+  .hero-meta{display:flex;align-items:center;gap:12px;margin-top:27px;color:#9fb2d0;font-size:12px;font-weight:600;letter-spacing:.04em}
+  .meta-sep{height:4px;width:4px;border-radius:50%;background:#70a0ff}
+  .hero-card{position:relative;width:min(360px,100%);aspect-ratio:1;justify-self:center;border-radius:38px;transform:none;background:linear-gradient(145deg,#ffffff20,#ffffff06);box-shadow:0 35px 90px #0005;overflow:visible}
+  .hero-profile{position:relative;z-index:2;text-align:center}
+  .profile-photo{display:block;width:164px;height:204px;object-fit:cover;object-position:center 24%;margin:0 auto;border:6px solid #ffffff26;border-radius:26px;box-shadow:0 18px 50px #0005}
+  .hero-profile small{display:block;margin:18px 0 4px;color:#a9c5f5;font-size:10px;letter-spacing:.2em}
+  .hero-profile strong{display:block;font:800 23px Manrope;color:#fff}
+  .hero-profile span{display:block;color:#c1cfe5;font-size:12px;margin-top:5px}
+  .hero-orbit{position:absolute;border:1px solid #ffffff20;border-radius:50%;pointer-events:none}
+  .orbit-one{inset:22px}.orbit-two{inset:-18px;border-style:dashed;opacity:.6}
+  .float-chip{position:absolute;z-index:3;background:#fff;color:#17243b;padding:11px 15px;border-radius:13px;box-shadow:0 14px 35px #0003;min-width:145px}
+  .float-chip b{display:block;font:800 12px Manrope}.float-chip span{display:block;font-size:10px;color:#6b7890;margin-top:2px}
+  .chip-top{top:36px;right:-38px}.chip-bottom{bottom:40px;left:-44px}
+  .quickfacts{box-shadow:0 12px 35px rgba(20,40,75,.035)}
+  .facts{padding:25px 0}
+  .fact strong{font-size:14px}.fact span{line-height:1.5;display:block;margin-top:3px}
+  section{padding:96px 0}
+  .section-kicker{display:flex;align-items:center;gap:10px}
+  .section-kicker:before{content:"";width:23px;height:2px;background:currentColor;border-radius:3px}
+  h2{font-size:clamp(32px,4vw,46px);line-height:1.12}
+  .lead{font-size:15px;line-height:1.8}
+  .about-grid{gap:80px}
+  .about-note{border:1px solid #d9e5fb;background:linear-gradient(135deg,#edf3ff,#e3edff);box-shadow:0 18px 45px rgba(36,76,140,.08)}
+  .about-note strong{font-size:29px}
+  .pill{transition:transform .2s ease,border-color .2s ease}.pill:hover{transform:translateY(-2px);border-color:#9bb8f5}
+  .dark-section{background:radial-gradient(ellipse at 100% 0%,#193864 0,transparent 36%),#0b1730}
+  .role{padding:30px 0;border-top:1px solid #ffffff24}
+  .role h3{font-size:21px}
+  .role ul{line-height:1.8}
+  .training{box-shadow:0 15px 35px #0002}
+  .skills-grid{gap:18px}
+  .skill-card,.cert,.edu{box-shadow:0 10px 28px rgba(19,43,80,.035);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+  .skill-card:hover,.cert:hover,.edu:hover,.project:hover{transform:translateY(-5px);box-shadow:0 18px 38px rgba(19,43,80,.09);border-color:#c5d6f7}
+  .skill-card{padding:26px;border-radius:20px}
+  .skill-icon{width:42px;height:42px;border-radius:14px;font:800 12px Manrope}
+  .skill-card p,.project p{line-height:1.8}
+  .tools{background:linear-gradient(135deg,#fff,#f8faff);box-shadow:0 10px 28px rgba(19,43,80,.03)}
+  .projects{background:linear-gradient(180deg,#eef3fa,#f6f8fc)}
+  .project-grid{gap:20px}
+  .project{padding:29px;border-radius:22px;min-height:245px;box-shadow:0 10px 28px rgba(19,43,80,.04);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+  .project.featured{background:linear-gradient(120deg,#fff 0%,#f0f5ff 100%);position:relative;overflow:hidden}
+  .project.featured:after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;border:1px solid #cbdafa;right:-75px;bottom:-110px;box-shadow:0 0 0 25px #dce8ff55,0 0 0 50px #dce8ff30}
+  .project h3{font-size:20px}
+  .project .meta{font-weight:700;color:#71819a}
+  .cert-grid{gap:16px}.cert{padding:23px;border-radius:18px}
+  .edu-grid{gap:18px}.edu{padding:27px;border-radius:20px}
+  .contact{background:radial-gradient(ellipse at 90% 0%,#214577 0,transparent 38%),linear-gradient(125deg,#09152c,#142e55)}
+  .contact-box{padding:35px;border-radius:25px;box-shadow:0 20px 50px #0002}
+  .contact-links a{transition:color .2s ease,border-color .2s ease}.contact-links a:hover{color:#fff;border-color:#fff}
+  footer{background:#071124}.top-link{color:#d5e3ff;margin-left:10px;font-weight:700}
+  @media(max-width:800px){
+    .wrap{width:min(100% - 36px,1160px)}
+    .hero{padding:78px 0 84px}.hero-grid{grid-template-columns:1fr;gap:52px}
+    .hero-card{justify-self:center;width:min(310px,82vw)}
+    .chip-top{right:-15px}.chip-bottom{left:-15px}
+    section{padding:72px 0}
+  }
+  @media(max-width:520px){
+    .wrap{width:calc(100% - 32px)}
+    .hero h1{font-size:43px}.hero-meta{flex-wrap:wrap;line-height:1.5}
+    .hero-card{width:260px}.profile-photo{width:145px;height:180px}
+    .float-chip{min-width:125px;padding:9px 11px}.chip-top{right:-8px;top:28px}.chip-bottom{left:-8px;bottom:28px}
+    .contact-box{padding:24px}
+  }
+
+  
+  /* Mobile-only hero fix: preserve the existing desktop design */
+  @media (max-width: 800px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 42px; }
+    .hero-card {
+      justify-self: center;
+      width: min(310px, 88vw);
+      aspect-ratio: auto;
+      min-height: 0;
+      padding: 22px 16px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      transform: none;
+      overflow: visible;
+    }
+    .hero-profile { width: 100%; text-align: center; }
+    .profile-photo {
+      width: 145px;
+      height: 180px;
+      object-fit: cover;
+      object-position: center 24%;
+      margin: 0 auto;
+    }
+    .hero-profile small { margin: 14px 0 4px; }
+    .hero-profile strong { font-size: 22px; }
+    .hero-profile span { display: block; font-size: 12px; }
+    .float-chip {
+      position: static;
+      display: inline-flex;
+      flex-direction: column;
+      width: fit-content;
+      min-width: 0;
+      max-width: 100%;
+      margin: 10px 4px 0;
+      padding: 9px 12px;
+    }
+    .chip-top, .chip-bottom {
+      top: auto; right: auto; bottom: auto; left: auto;
+    }
+    .hero-card .hero-orbit { display: none; }
+  }
+  @media (max-width: 520px) {
+    .hero-card { width: min(290px, 88vw); padding: 19px 14px; }
+    .profile-photo { width: 138px; height: 172px; }
+    .float-chip { margin-top: 9px; padding: 8px 11px; }
+  }
+
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#home">TUSHAR<span>.</span></a>
+    <nav id="nav">
+      <a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#certifications">Certifications</a><a href="#contact">Contact</a>
+    </nav>
+    <a class="nav-cta" href="assets/Tushar_Gupta_Resume.pdf" download>Download CV ↓</a>
+    <button class="menu" aria-label="Toggle menu" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow"><span class="dot"></span> Open to digital marketing opportunities</div>
+      <h1>Hi, I'm Tushar.<br><em>I build digital visibility.</em></h1>
+      <p>Digital Marketing Executive focused on SEO, paid media, content and analytics. I enjoy turning research and creative ideas into structured marketing work that helps brands grow.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#projects">Explore my work <span aria-hidden="true">↗</span></a>
+        <a class="btn secondary" href="assets/Tushar_Gupta_Resume.pdf" download>Download Resume <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-meta"><span>Based in Delhi, India</span><span class="meta-sep"></span><span>SEO · Paid Media · Analytics</span></div>
+    </div>
+    <div class="hero-card" aria-label="Tushar Gupta profile photo">
+      <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+      <div class="hero-profile"><img class="profile-photo" src="assets/tushar-gupta-profile.jpg" alt="Tushar Gupta wearing a navy suit"><small>DIGITAL MARKETING</small><strong>Tushar Gupta</strong><span>SEO · Paid Media · Analytics</span></div>
+      <div class="float-chip chip-top"><b>SEO</b><span>Organic visibility</span></div><div class="float-chip chip-bottom"><b>Ads + Analytics</b><span>Campaign thinking</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="quickfacts"><div class="wrap facts">
+  <div class="fact"><strong>SEO & Content</strong><span>On-page, off-page and PR content</span></div>
+  <div class="fact"><strong>Paid Media</strong><span>Google Ads and Meta Ads</span></div>
+  <div class="fact"><strong>Analytics</strong><span>GA4, GSC and tracking</span></div>
+  <div class="fact"><strong>Delhi, India</strong><span>Available for opportunities</span></div>
+</div></div>
+
+<section id="about">
+  <div class="wrap about-grid">
+    <div><div class="section-kicker">A little about me</div><h2>Curious by nature.<br>Data-aware by practice.</h2>
+      <div class="about-note"><strong>SEO · Paid Media · Analytics</strong><span>My core areas of learning and hands-on experience</span></div>
+    </div>
+    <div class="about-copy">
+      <p>I'm a digital marketing professional with a foundation in SEO, link building, online reputation management, email marketing and paid media. I hold a Bachelor of Commerce degree from Shaheed Bhagat Singh College, University of Delhi, and a Diploma in Digital Marketing from SkillCircle.</p>
+      <p>During my internships, I worked on keyword-focused content, website optimisation, competitor research, backlink activities, campaign practice, email workflows and reporting. I'm interested in developing further as a performance-driven marketer who combines analytical thinking with clear communication.</p>
+      <div class="pill-row"><span class="pill">Quick learner</span><span class="pill">Analytical thinking</span><span class="pill">Content & research</span><span class="pill">Continuous learning</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="dark-section" id="experience">
+  <div class="wrap">
+    <div class="section-kicker">Where I've worked</div><h2>Internship experience</h2>
+    <p class="lead">Practical exposure to SEO, content, digital communications and paid media workflows.</p>
+    <div class="timeline">
+      <article class="role">
+        <div class="date">JUN 2026 — OCT 2026</div>
+        <div><h3>Digital Marketing Intern</h3><div class="org">Zexprwire · Delhi</div>
+          <ul>
+            <li>Published keyword-targeted blogs and optimised pages with meta tags and internal links.</li>
+            <li>Created PR-focused blog content to support brand visibility and keyword targeting.</li>
+            <li>Built backlinks through guest posts, outreach and Web 2.0 activities.</li>
+            <li>Used SEMrush and Moz competitor data to identify content and link gaps.</li>
+            <li>Managed ORM profile posting and monitored brand mentions and search results.</li>
+            <li>Created HTML email templates and scheduled workflows in TinyMail.</li>
+            <li>Scheduled social posts and managed TinyURL links for Shopify.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="role">
+        <div class="date">MAY 2026 — JUN 2026</div>
+        <div><h3>Digital Marketing Intern</h3><div class="org">SkillCircle Digital Marketing Institute · Delhi</div>
+          <ul>
+            <li>Practised Meta Ads campaign setup and A/B testing, including Meta Pixel setup.</li>
+            <li>Tracked practice campaign metrics including CTR, CPM, CPC and CPL.</li>
+            <li>Built GA4 and Search Console reports and researched competitors and markets.</li>
+            <li>Practised email campaigns using Brevo and coordinated with the training team.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-kicker">What I work with</div><h2>Skills & capabilities</h2>
+    <p class="lead">A practical toolkit across organic visibility, paid campaigns, measurement and marketing communication.</p>
+    <div class="skills-grid">
+      <article class="skill-card"><div class="skill-icon">01</div><h3>SEO & Organic Growth</h3><p>Keyword research, on-page SEO, off-page SEO, backlink building, Web 2.0 and competitor analysis.</p></article>
+      <article class="skill-card"><div class="skill-icon">02</div><h3>Paid Media</h3><p>Meta Ads, Google Ads Search, Display and Video, targeting, remarketing, A/B testing and ad copy.</p></article>
+      <article class="skill-card"><div class="skill-icon">03</div><h3>Tracking & Reporting</h3><p>GA4, Google Search Console, conversion tracking, UTM tagging, traffic reporting and spreadsheets.</p></article>
+      <article class="skill-card"><div class="skill-icon">04</div><h3>Content, Email & AI Video</h3><p>Content marketing, PR-focused blogs, email campaigns, automation, social media scheduling and AI-assisted video creation.</p></article>
+      <article class="skill-card"><div class="skill-icon">05</div><h3>ORM & Social</h3><p>Online reputation management, brand profile activity, social media marketing and audience research.</p></article>
+      <article class="skill-card"><div class="skill-icon">06</div><h3>Web & E-commerce</h3><p>WordPress, WooCommerce, Shopify, website management and e-commerce promotion.</p></article>
+    </div>
+    <div class="tools"><h3>Tools & platforms</h3><div class="pill-row"><span class="pill">SEMrush</span><span class="pill">Moz</span><span class="pill">Google Analytics 4</span><span class="pill">Google Search Console</span><span class="pill">Google Tag Manager</span><span class="pill">Google Ads</span><span class="pill">Meta Ads Manager</span><span class="pill">Display & Video 360</span><span class="pill">Brevo</span><span class="pill">TinyMail</span><span class="pill">Shopify</span><span class="pill">Canva</span><span class="pill">Kling AI</span><span class="pill">Google Flow</span><span class="pill">Meta Business Suite</span><span class="pill">Google Sheets</span></div></div>
+  </div>
+</section>
+
+<section class="projects" id="projects">
+  <div class="wrap">
+    <div class="section-kicker">Selected work</div><h2>Projects & practical work</h2>
+    <p class="lead">A selection of internship responsibilities and training projects. Practice work is labelled clearly; no unverified performance figures are claimed. Approved, non-confidential work samples can be added as screenshots later.</p>
+    <div class="project-grid">
+      <article class="project featured"><div class="project-top"><span class="project-tag">Professional experience</span><span>01 / 07</span></div><h3>SEO, PR Content & ORM — Zexprwire</h3><p>Worked across keyword-led blog publishing, on-page optimisation, PR-focused content, guest-post and Web 2.0 link-building activities, competitor gap research and ORM profile management. Also supported email templates and social publishing workflows.</p><div class="meta">Internship work · June–October 2026</div></article>
+      <article class="project"><div class="project-top"><span class="project-tag">Practice campaign</span><span>02 / 07</span></div><h3>Meta Ads Campaign Practice</h3><p>Practised campaign setup, audience targeting, creative testing and Meta Pixel configuration to understand conversion tracking and campaign measurement.</p><div class="meta">SkillCircle training</div></article>
+      <article class="project"><div class="project-top"><span class="project-tag">Practice campaign</span><span>03 / 07</span></div><h3>Google Ads — Search & Display</h3><p>Practised setting up Search and Display campaigns, keyword targeting and basic performance analysis.</p><div class="meta">Training project</div></article>
+      <article class="project"><div class="project-top"><span class="project-tag">Email marketing</span><span>04 / 07</span></div><h3>Email Campaigns & Automation</h3><p>Created practice email campaigns using Brevo, focusing on audience management, email design and basic automation workflows. Internship exposure also included HTML email templates and TinyMail scheduling.</p><div class="meta">Brevo practice · TinyMail internship workflow</div></article>
+      <article class="project"><div class="project-top"><span class="project-tag">SEO research</span><span>05 / 07</span></div><h3>Competitor & Backlink Research</h3><p>Reviewed competitor data using SEMrush and Moz, explored content and link gaps, and supported outreach, guest posting and Web 2.0 backlink activities.</p><div class="meta">Internship work · Zexprwire</div></article>
+      <article class="project"><div class="project-top"><span class="project-tag">Strategy exercise</span><span>06 / 07</span></div><h3>Audience Persona & Social Strategy</h3><p>Worked on audience insights and digital marketing planning concepts, including mapping audience needs and the buyer journey across awareness, consideration and purchase.</p><div class="meta">SkillCircle training project</div></article>
+      <article class="project"><div class="project-top"><span class="project-tag">AI video creation</span><span>07 / 07</span></div><h3>AI-Assisted Video Creation</h3><p>Experiment with AI video generation using Kling AI and Google Flow to create visual content concepts and short-form video assets for digital marketing and social media.</p><div class="meta">Independent creative practice · AI video tools</div></article>
+    </div>
+  </div>
+</section>
+
+<section id="certifications">
+  <div class="wrap">
+    <div class="section-kicker">Learning & development</div><h2>Certifications</h2>
+    <p class="lead">Courses and certifications listed in my resume.</p>
+    <div class="cert-grid">
+      <div class="cert"><strong>Google Ads Search, Display & Video</strong><span>Google Skillshop</span></div>
+      <div class="cert"><strong>Display & Video 360</strong><span>Google Skillshop</span></div>
+      <div class="cert"><strong>SEO, Email & Content Marketing</strong><span>HubSpot Academy</span></div>
+      <div class="cert"><strong>Social Media Marketing I & II</strong><span>HubSpot Academy</span></div>
+      <div class="cert"><strong>Advanced Excel with AI</strong><span>Skillected</span></div>
+      <div class="cert"><strong>Digital Marketing Course</strong><span>SkillCircle Digital Marketing Institute</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="education" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-kicker">Academic background</div><h2>Education</h2>
+    <div class="edu-grid">
+      <article class="edu"><div class="year">2022 — 2025</div><h3>Bachelor of Commerce (B.Com)</h3><p>Shaheed Bhagat Singh College, University of Delhi · CGPA 7.5/10</p></article>
+      <article class="edu"><div class="year">JUL 2025 — MAR 2026</div><h3>Diploma in Digital Marketing</h3><p>SkillCircle Digital Marketing Institute, Delhi</p></article>
+      <article class="edu"><div class="year">2021 — 2022</div><h3>Senior Secondary Education</h3><p>SMT Mishri Devi Gyan Niketan Senior Secondary School</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="section-kicker">Get in touch</div><h2>Let's create meaningful<br>digital growth.</h2>
+    <p class="lead">I'm interested in opportunities across digital marketing, SEO and performance marketing. Feel free to connect.</p>
+    <div class="contact-box">
+      <div><div style="font:700 18px Manrope;margin-bottom:13px">Tushar Gupta</div><div class="contact-links"><a href="mailto:tushar1002gupta@gmail.com">tushar1002gupta@gmail.com</a><a href="tel:+919891554192">+91 98915 54192</a><a href="https://www.linkedin.com/in/tushar-gupta-08a565366/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div><div style="font-size:12px;color:#9eb0cd;margin-top:14px">Delhi, India · English & Hindi</div></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="mailto:tushar1002gupta@gmail.com?subject=Digital%20Marketing%20Opportunity">Email me ↗</a><a class="btn secondary" href="assets/Tushar_Gupta_Resume.pdf" download>Download CV ↓</a></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap foot"><span>© 2026 Tushar Gupta · Digital Marketing Portfolio</span><span>Designed for clarity, learning and growth. <a class="top-link" href="#home">Back to top ↑</a></span></div></footer>
+<script>
+  document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>document.getElementById('nav').classList.remove('open')));
+</script>
+</body>
+</html>
