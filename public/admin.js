@@ -111,7 +111,7 @@ async function loadPosts() {
       <div class="list-item">
         <div>
           <h3>${esc(p.title)} <span class="badge ${esc(p.status)}">${esc(p.status)}</span></h3>
-          <p>${esc(p.category)} · by ${esc(p.author_name || '—')} · /blog/${esc(p.slug)}</p>
+          <p>${esc(p.category)} · by ${esc(p.author_name || '-')} · /blog/${esc(p.slug)}</p>
         </div>
         <div class="row-actions">
           ${p.status === 'published' ? `<a href="/blog/${esc(p.slug)}" target="_blank" rel="noopener">View</a>` : ''}
@@ -142,7 +142,7 @@ function blockEl(block = { type: 'paragraph', text: '' }) {
   const div = document.createElement('div');
   div.className = 'block'; div.dataset.type = block.type;
   let fields = '';
-  if (block.type === 'divider') fields = '<p class="muted">— line —</p>';
+  if (block.type === 'divider') fields = '<p class="muted">- line -</p>';
   else if (block.type === 'image') fields = `
     <label>Image URL<input data-field="url" value="${esc(block.url || '')}" placeholder="https://…"></label>
     <label>Caption<input data-field="caption" value="${esc(block.caption || '')}"></label>`;

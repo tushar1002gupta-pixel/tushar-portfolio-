@@ -84,5 +84,5 @@ Do this after the site is live on its final URL:
    Your sitemap updates automatically whenever a blog post is published.
 7. Use **URL Inspection** → paste your homepage and blog URLs → **Request indexing**
    for the most important pages.
-8. When you later buy a custom domain, add it as a new property and repeat —
+8. When you later buy a custom domain, add it as a new property and repeat -
    or use a Domain property with DNS verification.
