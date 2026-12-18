@@ -163,11 +163,6 @@ async function initDb() {
     }
   }
 
-  const art1alt = await db.getPostBySlug('business-not-showing-on-google-maps');
-  if (art1alt && !art1alt.cover_alt) {
-    await db.updatePost(art1alt.id, { cover_alt: 'Hand holding a phone showing a Google Maps style map with glowing shop location pins, one pin faded grey, Indian market street in the background at dusk' });
-    console.log('Article 1 cover alt text set');
-  }
   // Optional first admin from environment
   if (process.env.ADMIN_EMAIL && process.env.ADMIN_PASSWORD) {
     const users = await db.listUsers();
