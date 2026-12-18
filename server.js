@@ -25,7 +25,7 @@ const PORT = process.env.PORT || 3000;
 const DATABASE_URL = process.env.DATABASE_URL || '';
 const ADMIN_TOKEN = process.env.ADMIN_TOKEN || ''; // setup key + legacy lead access
 const SESSION_SECRET = process.env.SESSION_SECRET || ADMIN_TOKEN || 'dev-only-secret-change-me';
-const SITE_URL = (process.env.SITE_URL || 'https://digiirada.com').replace(/\/$/, '');
+const SITE_URL = (process.env.SITE_URL || 'https://digiirada.onrender.com').replace(/\/$/, '');
 
 app.disable('x-powered-by');
 app.set('trust proxy', 1);
