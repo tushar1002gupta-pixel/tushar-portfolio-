@@ -19,7 +19,7 @@ const path = require('path');
 const crypto = require('crypto');
 const seedPosts = require('./seed-posts');
 const logoData = require('./logo-data');
-const { services, author } = require('./pages');
+const { services } = require('./pages');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -811,18 +811,10 @@ app.get('/services/:slug', (req, res) => {
   }));
 });
 
-app.get('/about/tushar-gupta', (req, res) => {
-  res.send(pageShell({
-    title: author.title, description: author.description,
-    canonical: `${SITE_URL}/about/tushar-gupta`,
-    body: `<p class="eyebrow">Author</p><h1 class="blog-h1">${esc(author.h1)}</h1><article class="post-body">${author.body}</article>`,
-  }));
-});
 
 app.get('/sitemap.xml', async (req, res) => {
   const posts = await db.listPosts();
-  const urls = [`${SITE_URL}/`, `${SITE_URL}/blog`, `${SITE_URL}/about/tushar-gupta`,
-    ...Object.keys(services).map((slug) => `${SITE_URL}/services/${slug}`),
+  const urls = [`${SITE_URL}/`, `${SITE_URL}/blog`, ...Object.keys(services).map((slug) => `${SITE_URL}/services/${slug}`),
     ...posts.map((p) => `${SITE_URL}/blog/${p.slug}`)];
   res.setHeader('Content-Type', 'application/xml');
   res.send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${
