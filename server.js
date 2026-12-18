@@ -146,16 +146,19 @@ async function initDb() {
   } else {
     loadLocal();
   }
-  // Seed starter blog posts once
+  // Starter articles were removed at the owner's request (18 Dec 2026).
+  // Delete any remaining copies so they do not come back on redeploy.
+  const removedStarterSlugs = [
+    'geo-ai-search-indian-businesses',
+    'rank-local-business-google-guide',
+    'google-ads-vs-meta-ads-indian-businesses',
+  ];
   const existing = await db.listPosts({ includeAll: true });
-  if (existing.length === 0) {
-    for (const post of seedPosts) {
-      await db.createPost({
-        ...post, status: 'published', author_id: '', seo_title: '', seo_description: '',
-        published_at: nowISO(),
-      });
+  for (const post of existing) {
+    if (removedStarterSlugs.includes(post.slug)) {
+      await db.deletePost(post.id);
+      console.log(`Removed starter article: ${post.slug}`);
     }
-    console.log(`Seeded ${seedPosts.length} starter blog posts.`);
   }
   // Optional first admin from environment
   if (process.env.ADMIN_EMAIL && process.env.ADMIN_PASSWORD) {
