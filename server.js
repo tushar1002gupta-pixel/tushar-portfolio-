@@ -477,7 +477,7 @@ app.get('/api/public-config', async (req, res) => {
   res.json({
     ok: true,
     plugins: {
-      analytics: p.analytics?.enabled ? { measurementId: p.analytics.measurementId } : null,
+      analytics: { measurementId: (p.analytics?.enabled && p.analytics.measurementId) || 'G-YCXWQ1YY47' }, // Digiirada GA4 default; Admin Plugins can override
       metaPixel: p.metaPixel?.enabled ? { pixelId: p.metaPixel.pixelId } : null,
       googleAds: p.googleAds?.enabled ? { conversionId: p.googleAds.conversionId, conversionLabel: p.googleAds.conversionLabel } : null,
       adsense: p.adsense?.enabled ? { publisherId: p.adsense.publisherId, slotId: p.adsense.slotId } : null,
