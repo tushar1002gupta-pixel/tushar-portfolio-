@@ -717,7 +717,13 @@ function pageShell({ title, description, canonical, body, extraHead = '' }) {
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${esc(canonical)}">
-<link rel="icon" href="/favicon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/favicon.png">
+<meta name="application-name" content="Digiirada">
+<meta property="og:site_name" content="Digiirada">
 <link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="/blog.css?v=4">
 ${extraHead}
