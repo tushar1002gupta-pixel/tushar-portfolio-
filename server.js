@@ -162,34 +162,6 @@ async function initDb() {
     }
   }
 
-  // Article 1 fix (18 Dec 2026): cover image + short FAQ section.
-  const art1 = await db.getPostBySlug('business-not-showing-on-google-maps');
-  if (art1 && !art1.cover_image) {
-    const faqs = [
-      ['How long does Google Business Profile verification take in India?',
-       'Review can take up to five business days, sometimes longer. Video is the method most Indian businesses get. Show the name board, the street outside, and proof you can enter the premises, in one continuous recording.'],
-      ['My profile was verified, then disappeared. Why?',
-       'Usually a suspension after an edit, a duplicate profile, or a keyword-stuffed name. Sign in as the manager and read the notice first. It tells you which one it is.'],
-      ['Can I pay Google to rank first on Maps?',
-       'No. Google says there is no way to pay for a better local ranking. Ads can appear above map results, labelled as ads, but they do not move the free ranking.'],
-      ['Should I create a new profile if the old one is suspended?',
-       'No. Google asks owners not to, and duplicates stop showing. Fix the violation and appeal with documents such as registration or a utility bill.'],
-      ['Why do competitors with fewer reviews rank above me?',
-       'Distance and category match often explain it. A closer business, or one whose primary category exactly matches the search, can outrank a better-reviewed one.'],
-      ['Does my website affect Maps ranking?',
-       'Yes. Google reads your site to understand what you do and where. Services and area in plain text help. A different phone number from the profile hurts.'],
-    ];
-    const blocks = (art1.blocks || []).filter((b) => b.type !== 'faq');
-    const cut = blocks.findIndex((b) => b.type === 'heading' && /questions owners ask/i.test(b.text));
-    const head = cut >= 0 ? blocks.slice(0, cut) : blocks;
-    const tail = blocks.filter((b) => b.type === 'paragraph' && /^Sources checked/.test(b.text));
-    const kept = head.filter((b) => !tail.includes(b));
-    kept.push({ type: 'heading', text: 'FAQs' });
-    for (const [q, a] of faqs) kept.push({ type: 'faq', text: q, caption: a });
-    kept.push(...tail);
-    await db.updatePost(art1.id, { cover_image: '/images/business-not-showing-on-google-maps.webp', blocks: kept });
-    console.log('Article 1 cover + FAQs added');
-  }
   // Optional first admin from environment
   if (process.env.ADMIN_EMAIL && process.env.ADMIN_PASSWORD) {
     const users = await db.listUsers();
