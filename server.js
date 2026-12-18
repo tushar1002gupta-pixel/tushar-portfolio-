@@ -161,6 +161,35 @@ async function initDb() {
       console.log(`Removed starter article: ${post.slug}`);
     }
   }
+
+  // Article 1 fix (18 Dec 2026): cover image + short FAQ section.
+  const art1 = await db.getPostBySlug('business-not-showing-on-google-maps');
+  if (art1 && !art1.cover_image) {
+    const faqs = [
+      ['How long does Google Business Profile verification take in India?',
+       'Review can take up to five business days, sometimes longer. Video is the method most Indian businesses get. Show the name board, the street outside, and proof you can enter the premises, in one continuous recording.'],
+      ['My profile was verified, then disappeared. Why?',
+       'Usually a suspension after an edit, a duplicate profile, or a keyword-stuffed name. Sign in as the manager and read the notice first. It tells you which one it is.'],
+      ['Can I pay Google to rank first on Maps?',
+       'No. Google says there is no way to pay for a better local ranking. Ads can appear above map results, labelled as ads, but they do not move the free ranking.'],
+      ['Should I create a new profile if the old one is suspended?',
+       'No. Google asks owners not to, and duplicates stop showing. Fix the violation and appeal with documents such as registration or a utility bill.'],
+      ['Why do competitors with fewer reviews rank above me?',
+       'Distance and category match often explain it. A closer business, or one whose primary category exactly matches the search, can outrank a better-reviewed one.'],
+      ['Does my website affect Maps ranking?',
+       'Yes. Google reads your site to understand what you do and where. Services and area in plain text help. A different phone number from the profile hurts.'],
+    ];
+    const blocks = (art1.blocks || []).filter((b) => b.type !== 'faq');
+    const cut = blocks.findIndex((b) => b.type === 'heading' && /questions owners ask/i.test(b.text));
+    const head = cut >= 0 ? blocks.slice(0, cut) : blocks;
+    const tail = blocks.filter((b) => b.type === 'paragraph' && /^Sources checked/.test(b.text));
+    const kept = head.filter((b) => !tail.includes(b));
+    kept.push({ type: 'heading', text: 'FAQs' });
+    for (const [q, a] of faqs) kept.push({ type: 'faq', text: q, caption: a });
+    kept.push(...tail);
+    await db.updatePost(art1.id, { cover_image: '/images/business-not-showing-on-google-maps.webp', blocks: kept });
+    console.log('Article 1 cover + FAQs added');
+  }
   // Optional first admin from environment
   if (process.env.ADMIN_EMAIL && process.env.ADMIN_PASSWORD) {
     const users = await db.listUsers();
@@ -490,7 +519,7 @@ app.get('/api/public-config', async (req, res) => {
 /* ================= admin API: posts ================= */
 function sanitizeBlocks(blocks) {
   if (!Array.isArray(blocks)) return [];
-  const allowed = ['heading', 'paragraph', 'image', 'list', 'quote', 'divider', 'button', 'table'];
+  const allowed = ['heading', 'paragraph', 'image', 'list', 'quote', 'divider', 'button', 'table', 'faq'];
   return blocks.slice(0, 200)
     .filter((b) => b && allowed.includes(b.type))
     .map((b) => ({
@@ -686,6 +715,7 @@ function renderBlocks(blocks) {
       case 'paragraph': return `<p>${inline(b.text).replace(/\n/g, '<br>')}</p>`;
       case 'quote': return `<blockquote>${esc(b.text)}</blockquote>`;
       case 'divider': return '<hr>';
+      case 'faq': return `<details class="faq-item"><summary>${esc(b.text)}</summary><p>${inline(b.caption)}</p></details>`;
       case 'table': {
         const rows = String(b.text).split('\n').filter(Boolean)
           .map((r) => r.split('|').map((c) => c.trim()).filter(Boolean));
@@ -780,11 +810,17 @@ app.get('/blog/:slug', async (req, res) => {
     publisher: { '@type': 'Organization', name: 'Digiirada' },
     datePublished: post.published_at, mainEntityOfPage: `${SITE_URL}/blog/${post.slug}`,
   };
+  const faqs = (post.blocks || []).filter((b) => b.type === 'faq');
+  const faqSchema = faqs.length ? {
+    '@context': 'https://schema.org', '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.text,
+      acceptedAnswer: { '@type': 'Answer', text: f.caption } })),
+  } : null;
   res.send(pageShell({
     title: post.seo_title || `${post.title} — Digiirada`,
     description: post.seo_description || post.excerpt,
     canonical: `${SITE_URL}/blog/${post.slug}`,
-    extraHead: `<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>`,
+    extraHead: `<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>` + (faqSchema ? `<script type="application/ld+json">${JSON.stringify(faqSchema).replace(/</g, '\\u003c')}</script>` : ''),
     body: `
       <p class="post-meta"><a href="/blog">← All articles</a> · ${esc(post.category)} · ${fmtDate(post.published_at)}${post.author_name ? ` · By ${esc(post.author_name)}` : ''}</p>
       <h1 class="blog-h1">${esc(post.title)}</h1>
@@ -817,7 +853,7 @@ app.get('/services/:slug', (req, res) => {
   res.send(pageShell({
     title: page.title, description: page.description,
     canonical: `${SITE_URL}/services/${req.params.slug}`,
-    extraHead: `<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>`,
+    extraHead: `<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>` + (faqSchema ? `<script type="application/ld+json">${JSON.stringify(faqSchema).replace(/</g, '\\u003c')}</script>` : ''),
     body: `<p class="eyebrow">Digiirada Services</p><h1 class="blog-h1">${esc(page.h1)}</h1><article class="post-body">${page.body}</article>`,
   }));
 });
@@ -827,6 +863,13 @@ app.get('/about/*', (req, res) => res.status(404).send(pageShell({
   title: 'Page not found — Digiirada', description: 'This page could not be found.',
   canonical: `${SITE_URL}/`, body: '<h1 class="blog-h1">Page not found</h1><p class="lead"><a href="/">Back to homepage</a></p>',
 })));
+
+app.get('/images/:name', (req, res) => {
+  const data = require('./image-data')[req.params.name];
+  if (!data) return res.status(404).send('Not found');
+  res.type('image/webp').set('Cache-Control', 'public, max-age=31536000, immutable')
+    .send(Buffer.from(data, 'base64'));
+});
 
 app.get('/sitemap.xml', async (req, res) => {
   const posts = await db.listPosts();
