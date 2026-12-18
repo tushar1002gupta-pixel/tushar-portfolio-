@@ -161,14 +161,6 @@ async function initDb() {
       console.log(`Removed starter article: ${post.slug}`);
     }
   }
-  // Approved articles (owner approved article 1 on 18 Dec 2026). Insert once;
-  // after that they are managed in /admin like any other post.
-  for (const article of require('./articles')) {
-    if (!(await db.getPostBySlug(article.slug))) {
-      await db.createPost({ ...article, published_at: nowISO() });
-      console.log(`Published approved article: ${article.slug}`);
-    }
-  }
   // Optional first admin from environment
   if (process.env.ADMIN_EMAIL && process.env.ADMIN_PASSWORD) {
     const users = await db.listUsers();
