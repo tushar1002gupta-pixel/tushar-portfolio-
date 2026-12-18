@@ -161,6 +161,14 @@ async function initDb() {
       console.log(`Removed starter article: ${post.slug}`);
     }
   }
+  // Approved articles (owner approved article 1 on 18 Dec 2026). Insert once;
+  // after that they are managed in /admin like any other post.
+  for (const article of require('./articles')) {
+    if (!(await db.getPostBySlug(article.slug))) {
+      await db.createPost({ ...article, published_at: nowISO() });
+      console.log(`Published approved article: ${article.slug}`);
+    }
+  }
   // Optional first admin from environment
   if (process.env.ADMIN_EMAIL && process.env.ADMIN_PASSWORD) {
     const users = await db.listUsers();
@@ -490,7 +498,7 @@ app.get('/api/public-config', async (req, res) => {
 /* ================= admin API: posts ================= */
 function sanitizeBlocks(blocks) {
   if (!Array.isArray(blocks)) return [];
-  const allowed = ['heading', 'paragraph', 'image', 'list', 'quote', 'divider', 'button'];
+  const allowed = ['heading', 'paragraph', 'image', 'list', 'quote', 'divider', 'button', 'table'];
   return blocks.slice(0, 200)
     .filter((b) => b && allowed.includes(b.type))
     .map((b) => ({
@@ -676,14 +684,25 @@ app.put('/api/admin/settings', requireRole('admin'), async (req, res) => {
 });
 
 /* ================= server-rendered blog (SEO-friendly) ================= */
+function inline(text) {
+  return esc(text).replace(/\[([^\]]+)\]\((\/[^\)\s]*|https:\/\/[^\s\)]+)\)/g, '<a href="$2">$1</a>');
+}
 function renderBlocks(blocks) {
   return (blocks || []).map((b) => {
     switch (b.type) {
       case 'heading': return `<h2>${esc(b.text)}</h2>`;
-      case 'paragraph': return `<p>${esc(b.text).replace(/\n/g, '<br>')}</p>`;
+      case 'paragraph': return `<p>${inline(b.text).replace(/\n/g, '<br>')}</p>`;
       case 'quote': return `<blockquote>${esc(b.text)}</blockquote>`;
       case 'divider': return '<hr>';
-      case 'list': return `<ul>${String(b.text).split('\n').filter(Boolean).map((i) => `<li>${esc(i)}</li>`).join('')}</ul>`;
+      case 'table': {
+        const rows = String(b.text).split('\n').filter(Boolean)
+          .map((r) => r.split('|').map((c) => c.trim()).filter(Boolean));
+        if (!rows.length) return '';
+        const head = `<tr>${rows[0].map((c) => `<th>${inline(c)}</th>`).join('')}</tr>`;
+        const rest = rows.slice(1).map((r) => `<tr>${r.map((c) => `<td>${inline(c)}</td>`).join('')}</tr>`).join('');
+        return `<div class="table-wrap"><table><thead>${head}</thead><tbody>${rest}</tbody></table></div>`;
+      }
+      case 'list': return `<ul>${String(b.text).split('\n').filter(Boolean).map((i) => `<li>${inline(i)}</li>`).join('')}</ul>`;
       case 'image': return b.url ? `<figure><img src="${esc(b.url)}" alt="${esc(b.caption || b.text)}" loading="lazy">${b.caption ? `<figcaption>${esc(b.caption)}</figcaption>` : ''}</figure>` : '';
       case 'button': return b.url ? `<p><a class="btn" href="${esc(b.url)}">${esc(b.text || 'Learn more')}</a></p>` : '';
       default: return '';
