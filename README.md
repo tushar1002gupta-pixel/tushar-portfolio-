@@ -1,31 +1,31 @@
-# Digiirada Website — Full Website with Blog, Users & Plugins (Free to Host)
+# Digiirada Website, Full Website with Blog, Users & Plugins (Free to Host)
 
 A complete from-scratch website (no WordPress) for **Digiirada**, Delhi NCR:
 
 ## What’s inside
-- **Homepage** — services (SEO, Google Ads, Meta Ads, Local SEO), industries,
+- **Homepage**, services (SEO, Google Ads, Meta Ads, Local SEO), industries,
   process, about/founder, daily Reels, latest blog posts, free-audit lead form, newsletter
-- **Blog** — `/blog` listing + `/blog/:slug` article pages, server-rendered for SEO,
+- **Blog**, `/blog` listing + `/blog/:slug` article pages, server-rendered for SEO,
   with schema.org, dynamic sitemap. 3 starter articles are seeded automatically.
-- **Admin panel** — `/admin`
+- **Admin panel**, `/admin`
   - **Block editor**: heading, paragraph, list, image, quote, button, divider blocks;
     reorder, preview, draft / submit-for-review / publish, SEO title & description
   - **Users & access (roles)**:
-    - **Admin** — everything
-    - **Editor** — write & publish any post, view leads/subscribers
-    - **Author** — write own drafts, submit for review (cannot publish)
+    - **Admin**, everything
+    - **Editor**, write & publish any post, view leads/subscribers
+    - **Author**, write own drafts, submit for review (cannot publish)
     - Admin creates a writer account in one click; a temporary password is generated
       to share privately; the writer changes it after first login
-  - **Leads** — every free-audit enquiry, with reply-by-email
-  - **Subscribers** — newsletter list + CSV export for any email tool
-  - **Plugins & Integrations** — turn on/off and paste IDs, live instantly:
+  - **Leads**, every free-audit enquiry, with reply-by-email
+  - **Subscribers**, newsletter list + CSV export for any email tool
+  - **Plugins & Integrations**, turn on/off and paste IDs, live instantly:
     Google Analytics 4 · Meta Pixel · Google Ads conversion tracking ·
     Google AdSense (blog ads) · Email-marketing sync (webhook to
     Mailchimp/Brevo/ConvertKit/Zapier/Make) · WhatsApp chat button ·
     Cookie banner · Search Console verification · Custom code (chat widgets etc.)
-- **Backend** — Node.js + Express API with session login, hashed passwords,
+- **Backend**, Node.js + Express API with session login, hashed passwords,
   role checks, validation, honeypot + rate limiting
-- **Database** — Neon PostgreSQL (free) in production; local JSON in development
+- **Database**, Neon PostgreSQL (free) in production; local JSON in development
 
 ## Run on your computer
 ```bash
@@ -39,15 +39,15 @@ ADMIN_TOKEN=my-setup-key npm start
 Three free accounts, all in **your** name so you own everything: GitHub (code),
 Neon (database), Render (hosting). No card needed.
 
-1. **GitHub** — create a private repo `digiirada-website` and upload this folder
+1. **GitHub**, create a private repo `digiirada-website` and upload this folder
    (not `node_modules/`, `data/` or any `.env`).
-2. **Neon** (neon.tech) — create project `digiirada`, copy the connection string.
-3. **Render** (render.com) — New → Blueprint → pick the repo. `render.yaml` is read
+2. **Neon** (neon.tech), create project `digiirada`, copy the connection string.
+3. **Render** (render.com), New → Blueprint → pick the repo. `render.yaml` is read
    automatically. Paste the Neon string as `DATABASE_URL`. `ADMIN_TOKEN` and
-   `SESSION_SECRET` are generated for you — copy `ADMIN_TOKEN` from
+   `SESSION_SECRET` are generated for you, copy `ADMIN_TOKEN` from
    Render → Environment; you need it once for first admin setup.
 4. Open `https://your-site.onrender.com/admin`, enter the setup key, create your
-   admin account. Done — blog, users and plugins are live.
+   admin account. Done, blog, users and plugins are live.
 5. Set `SITE_URL` in Render to your live URL (for sitemap/canonical links).
 
 > Free Render services sleep after ~15 idle minutes and take ~1 minute to wake.

@@ -1,4 +1,4 @@
-// Digiirada Admin — dashboard, block editor, users, plugins
+// Digiirada Admin, dashboard, block editor, users, plugins
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -64,7 +64,7 @@ function showApp() {
   } else if (me.role === 'editor') {
     $('#roleHint').textContent = 'You are an Editor: you can write and publish any post, and view leads & subscribers.';
   } else {
-    $('#roleHint').textContent = 'You are the Admin: full control — posts, users, leads, subscribers, plugins & integrations.';
+    $('#roleHint').textContent = 'You are the Admin: full control, posts, users, leads, subscribers, plugins & integrations.';
   }
   switchTab('dashboard');
   loadDashboard();
@@ -294,7 +294,7 @@ $('#userForm').addEventListener('submit', async (e) => {
   const data = Object.fromEntries(new FormData(e.target).entries());
   try {
     const result = await api('/api/admin/users', { method: 'POST', body: data });
-    setMsg(e.target, `✓ Access given to ${result.user.email} (${result.user.role}). Temporary password: ${result.tempPassword} — share it privately, they can change it after login at /admin.`);
+    setMsg(e.target, `✓ Access given to ${result.user.email} (${result.user.role}). Temporary password: ${result.tempPassword}, share it privately, they can change it after login at /admin.`);
     e.target.reset();
     loadUsers();
   } catch (err) { setMsg(e.target, err.message, false); }
@@ -307,10 +307,10 @@ const PLUGIN_DEFS = [
   ['googleAds', 'Google Ads Conversion Tracking', 'Count every lead form submission as a Google Ads conversion.', [['conversionId', 'Conversion ID (AW-XXXXXXXXX)'], ['conversionLabel', 'Conversion label']]],
   ['adsense', 'Google AdSense (earn from blog ads)', 'Show ads inside blog articles. Needs an approved AdSense account.', [['publisherId', 'Publisher ID (ca-pub-…)'], ['slotId', 'Ad slot ID']]],
   ['emailMarketing', 'Email Marketing Sync', 'New newsletter subscribers are also sent to your email tool (Mailchimp/Brevo/ConvertKit via webhook/Zapier/Make). Subscribers are always saved here too.', [['provider', 'Tool name (e.g. Brevo)'], ['webhookUrl', 'Webhook URL (https://…)']]],
-  ['whatsapp', 'WhatsApp Chat Button', 'Floating WhatsApp button on every page — great for local leads.', [['number', 'WhatsApp number with country code (e.g. 919876543210)'], ['message', 'Pre-filled message']]],
+  ['whatsapp', 'WhatsApp Chat Button', 'Floating WhatsApp button on every page, great for local leads.', [['number', 'WhatsApp number with country code (e.g. 919876543210)'], ['message', 'Pre-filled message']]],
   ['cookieBanner', 'Cookie Banner', 'Simple consent banner for analytics/ads cookies.', [['text', 'Banner text']]],
   ['searchConsole', 'Google Search Console', 'Verify ownership to see search rankings and indexing.', [['verification', 'Verification code (content value)']]],
-  ['customCode', 'Custom Code (advanced)', 'Paste any chat widget / tracking snippet. Admin only — only paste code you trust.', [['head', 'Code for <head>', 'textarea'], ['body', 'Code before </body>', 'textarea']]],
+  ['customCode', 'Custom Code (advanced)', 'Paste any chat widget / tracking snippet. Admin only, only paste code you trust.', [['head', 'Code for <head>', 'textarea'], ['body', 'Code before </body>', 'textarea']]],
 ];
 async function loadPlugins() {
   const form = $('#pluginsForm');
