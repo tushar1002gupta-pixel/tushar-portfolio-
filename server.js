@@ -131,7 +131,7 @@ async function initDb() {
       CREATE TABLE IF NOT EXISTS posts (
         id TEXT PRIMARY KEY, slug TEXT UNIQUE NOT NULL, title TEXT NOT NULL,
         excerpt TEXT DEFAULT '', category TEXT DEFAULT 'Digital Marketing',
-        tags JSONB DEFAULT '[]', cover_image TEXT DEFAULT '', blocks JSONB DEFAULT '[]',
+        tags JSONB DEFAULT '[]', cover_image TEXT DEFAULT '', cover_alt TEXT DEFAULT '', blocks JSONB DEFAULT '[]',
         status TEXT NOT NULL DEFAULT 'draft', author_id TEXT DEFAULT '',
         author_name TEXT DEFAULT '', seo_title TEXT DEFAULT '', seo_description TEXT DEFAULT '',
         published_at TIMESTAMPTZ, created_at TIMESTAMPTZ DEFAULT now(),
@@ -143,6 +143,7 @@ async function initDb() {
       CREATE TABLE IF NOT EXISTS newsletter (
         id TEXT PRIMARY KEY, email TEXT UNIQUE NOT NULL, created_at TIMESTAMPTZ DEFAULT now());
       CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value JSONB NOT NULL);
+      ALTER TABLE posts ADD COLUMN IF NOT EXISTS cover_alt TEXT DEFAULT '';
     `);
   } else {
     loadLocal();
@@ -162,6 +163,11 @@ async function initDb() {
     }
   }
 
+  const art1alt = await db.getPostBySlug('business-not-showing-on-google-maps');
+  if (art1alt && !art1alt.cover_alt) {
+    await db.updatePost(art1alt.id, { cover_alt: 'Hand holding a phone showing a Google Maps style map with glowing shop location pins, one pin faded grey, Indian market street in the background at dusk' });
+    console.log('Article 1 cover alt text set');
+  }
   // Optional first admin from environment
   if (process.env.ADMIN_EMAIL && process.env.ADMIN_PASSWORD) {
     const users = await db.listUsers();
@@ -179,7 +185,7 @@ async function initDb() {
 
 const rowPost = (r) => r && ({
   id: r.id, slug: r.slug, title: r.title, excerpt: r.excerpt, category: r.category,
-  tags: r.tags || [], cover_image: r.cover_image, blocks: r.blocks || [], status: r.status,
+  tags: r.tags || [], cover_image: r.cover_image, cover_alt: r.cover_alt || '', blocks: r.blocks || [], status: r.status,
   author_id: r.author_id, author_name: r.author_name, seo_title: r.seo_title,
   seo_description: r.seo_description,
   published_at: r.published_at ? new Date(r.published_at).toISOString() : null,
@@ -245,10 +251,10 @@ const db = {
     const full = { id: crypto.randomUUID(), created_at: nowISO(), updated_at: nowISO(), ...post };
     if (pool) {
       await pool.query(
-        `INSERT INTO posts (id,slug,title,excerpt,category,tags,cover_image,blocks,status,author_id,author_name,seo_title,seo_description,published_at)
-         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14)`,
+        `INSERT INTO posts (id,slug,title,excerpt,category,tags,cover_image,cover_alt,blocks,status,author_id,author_name,seo_title,seo_description,published_at)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15)`,
         [full.id, full.slug, full.title, full.excerpt, full.category, JSON.stringify(full.tags || []),
-         full.cover_image || '', JSON.stringify(full.blocks || []), full.status, full.author_id || '',
+         full.cover_image || '', full.cover_alt || '', JSON.stringify(full.blocks || []), full.status, full.author_id || '',
          full.author_name || '', full.seo_title || '', full.seo_description || '', full.published_at || null]);
     } else { loadLocal().posts.push(full); saveLocal(); }
     return full;
@@ -256,7 +262,7 @@ const db = {
   async updatePost(id, fields) {
     const cleanFields = { ...fields, updated_at: nowISO() };
     if (pool) {
-      const cols = ['slug', 'title', 'excerpt', 'category', 'tags', 'cover_image', 'blocks', 'status',
+      const cols = ['slug', 'title', 'excerpt', 'category', 'tags', 'cover_image', 'cover_alt', 'blocks', 'status',
         'author_name', 'seo_title', 'seo_description', 'published_at'];
       const keys = cols.filter((k) => k in cleanFields);
       if (keys.length) {
@@ -519,7 +525,8 @@ function postFields(body, user, existing = null) {
     category: clean(body.category, 80) || 'Digital Marketing',
     tags: Array.isArray(body.tags) ? body.tags.map((t) => clean(t, 40)).filter(Boolean).slice(0, 10)
       : clean(body.tags, 200).split(',').map((t) => t.trim()).filter(Boolean).slice(0, 10),
-    cover_image: /^https?:\/\//.test(clean(body.cover_image, 500)) ? clean(body.cover_image, 500) : '',
+    cover_image: /^(https?:\/\/|\/)/.test(clean(body.cover_image, 500)) ? clean(body.cover_image, 500) : '',
+    cover_alt: clean(body.cover_alt, 300),
     blocks: sanitizeBlocks(body.blocks),
     status,
     seo_title: clean(body.seo_title, 200),
@@ -717,7 +724,7 @@ function pageShell({ title, description, canonical, body, extraHead = '' }) {
 <meta property="og:url" content="${esc(canonical)}">
 <link rel="icon" href="/favicon.png">
 <link rel="stylesheet" href="/style.css">
-<link rel="stylesheet" href="/blog.css">
+<link rel="stylesheet" href="/blog.css?v=3">
 ${extraHead}
 </head><body>
 <header class="nav">
@@ -745,7 +752,7 @@ app.get('/blog', async (req, res) => {
   const posts = await db.listPosts();
   const cards = posts.map((p) => `
     <article class="post-card">
-      ${p.cover_image ? `<img src="${esc(p.cover_image)}" alt="" loading="lazy">` : ''}
+      ${p.cover_image ? `<img src="${esc(p.cover_image)}" alt="${esc(p.cover_alt || p.title)}" loading="lazy">` : ''}
       <p class="post-meta">${esc(p.category)} · ${fmtDate(p.published_at)}${p.author_name ? ` · ${esc(p.author_name)}` : ''}</p>
       <h2><a href="/blog/${esc(p.slug)}">${esc(p.title)}</a></h2>
       <p>${esc(p.excerpt)}</p>
@@ -792,12 +799,12 @@ app.get('/blog/:slug', async (req, res) => {
     title: post.seo_title || `${post.title} — Digiirada`,
     description: post.seo_description || post.excerpt,
     canonical: `${SITE_URL}/blog/${post.slug}`,
-    extraHead: `<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>` + (faqSchema ? `<script type="application/ld+json">${JSON.stringify(faqSchema).replace(/</g, '\\u003c')}</script>` : ''),
+    extraHead: (post.cover_image ? `<meta property="og:image" content="${SITE_URL}${esc(post.cover_image)}">` : '') + `<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>` + (faqSchema ? `<script type="application/ld+json">${JSON.stringify(faqSchema).replace(/</g, '\\u003c')}</script>` : ''),
     body: `
       <p class="post-meta"><a href="/blog">← All articles</a> · ${esc(post.category)} · ${fmtDate(post.published_at)}${post.author_name ? ` · By ${esc(post.author_name)}` : ''}</p>
       <h1 class="blog-h1">${esc(post.title)}</h1>
       <p class="lead">${esc(post.excerpt)}</p>
-      ${post.cover_image ? `<img class="post-cover" src="${esc(post.cover_image)}" alt="">` : ''}
+      ${post.cover_image ? `<img class="post-cover" src="${esc(post.cover_image)}" alt="${esc(post.cover_alt || post.title)}">` : ''}
       ${adSlot}
       <article class="post-body">${renderBlocks(post.blocks)}</article>
       ${adSlot}
@@ -825,7 +832,7 @@ app.get('/services/:slug', (req, res) => {
   res.send(pageShell({
     title: page.title, description: page.description,
     canonical: `${SITE_URL}/services/${req.params.slug}`,
-    extraHead: `<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>` + (faqSchema ? `<script type="application/ld+json">${JSON.stringify(faqSchema).replace(/</g, '\\u003c')}</script>` : ''),
+    extraHead: (post.cover_image ? `<meta property="og:image" content="${SITE_URL}${esc(post.cover_image)}">` : '') + `<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>` + (faqSchema ? `<script type="application/ld+json">${JSON.stringify(faqSchema).replace(/</g, '\\u003c')}</script>` : ''),
     body: `<p class="eyebrow">Digiirada Services</p><h1 class="blog-h1">${esc(page.h1)}</h1><article class="post-body">${page.body}</article>`,
   }));
 });

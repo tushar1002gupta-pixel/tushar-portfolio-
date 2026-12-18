@@ -48,3 +48,7 @@
 .faq-item summary::after{content:'+';float:right;color:#ffd23f;font-size:20px;line-height:1}
 .faq-item[open] summary::after{content:'–'}
 .faq-item p{margin:12px 0 2px;color:var(--muted)}
+
+.post-body th,.post-body td{border:1px solid #35617c}
+.post-body th{background:rgba(255,210,63,.2);color:#fff}
+.table-wrap{border:1px solid #35617c;background:rgba(255,255,255,.02)}
