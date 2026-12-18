@@ -19,6 +19,7 @@ const path = require('path');
 const crypto = require('crypto');
 const seedPosts = require('./seed-posts');
 const logoData = require('./logo-data');
+const { services, author } = require('./pages');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -790,9 +791,38 @@ app.get('/blog/:slug', async (req, res) => {
   }));
 });
 
+app.get('/services/:slug', (req, res) => {
+  const page = services[req.params.slug];
+  if (!page) return res.status(404).send(pageShell({
+    title: 'Service not found — Digiirada', description: 'This service page could not be found.',
+    canonical: `${SITE_URL}/`, body: '<h1 class="blog-h1">Page not found</h1><p class="lead"><a href="/">Back to homepage</a></p>',
+  }));
+  const schema = {
+    '@context': 'https://schema.org', '@type': 'Service',
+    name: page.h1, description: page.description,
+    provider: { '@type': 'Organization', name: 'Digiirada', url: SITE_URL },
+    areaServed: 'Delhi NCR, India',
+  };
+  res.send(pageShell({
+    title: page.title, description: page.description,
+    canonical: `${SITE_URL}/services/${req.params.slug}`,
+    extraHead: `<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>`,
+    body: `<p class="eyebrow">Digiirada Services</p><h1 class="blog-h1">${esc(page.h1)}</h1><article class="post-body">${page.body}</article>`,
+  }));
+});
+
+app.get('/about/tushar-gupta', (req, res) => {
+  res.send(pageShell({
+    title: author.title, description: author.description,
+    canonical: `${SITE_URL}/about/tushar-gupta`,
+    body: `<p class="eyebrow">Author</p><h1 class="blog-h1">${esc(author.h1)}</h1><article class="post-body">${author.body}</article>`,
+  }));
+});
+
 app.get('/sitemap.xml', async (req, res) => {
   const posts = await db.listPosts();
-  const urls = [`${SITE_URL}/`, `${SITE_URL}/blog`,
+  const urls = [`${SITE_URL}/`, `${SITE_URL}/blog`, `${SITE_URL}/about/tushar-gupta`,
+    ...Object.keys(services).map((slug) => `${SITE_URL}/services/${slug}`),
     ...posts.map((p) => `${SITE_URL}/blog/${p.slug}`)];
   res.setHeader('Content-Type', 'application/xml');
   res.send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${
