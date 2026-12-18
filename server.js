@@ -812,6 +812,11 @@ app.get('/services/:slug', (req, res) => {
 });
 
 
+app.get('/about/*', (req, res) => res.status(404).send(pageShell({
+  title: 'Page not found — Digiirada', description: 'This page could not be found.',
+  canonical: `${SITE_URL}/`, body: '<h1 class="blog-h1">Page not found</h1><p class="lead"><a href="/">Back to homepage</a></p>',
+})));
+
 app.get('/sitemap.xml', async (req, res) => {
   const posts = await db.listPosts();
   const urls = [`${SITE_URL}/`, `${SITE_URL}/blog`, ...Object.keys(services).map((slug) => `${SITE_URL}/services/${slug}`),
