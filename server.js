@@ -827,7 +827,7 @@ app.get('/services/:slug', (req, res) => {
   res.send(pageShell({
     title: page.title, description: page.description,
     canonical: `${SITE_URL}/services/${req.params.slug}`,
-    extraHead: (post.cover_image ? `<meta property="og:image" content="${SITE_URL}${esc(post.cover_image)}">` : '') + `<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>` + (faqSchema ? `<script type="application/ld+json">${JSON.stringify(faqSchema).replace(/</g, '\\u003c')}</script>` : ''),
+    extraHead: `<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>`,
     body: `<p class="eyebrow">Digiirada Services</p><h1 class="blog-h1">${esc(page.h1)}</h1><article class="post-body">${page.body}</article>`,
   }));
 });
