@@ -1,5 +1,5 @@
 /**
- * Digiirada — full website backend (frontend + CMS + plugins)
+ * Digiirada | full website backend (frontend + CMS + plugins)
  *
  * Public:  /  /blog  /blog/:slug  /sitemap.xml
  * Admin:   /admin  (login, block-editor blog, users & roles, leads,
@@ -8,7 +8,7 @@
  *          /api/auth/*  /api/admin/*  (session-cookie protected)
  *
  * Roles: admin (everything) · editor (publish any post, view leads)
- *        author (own drafts, submit for review — cannot publish)
+ *        author (own drafts, submit for review, cannot publish)
  *
  * Storage: Neon PostgreSQL when DATABASE_URL is set (production).
  *          Local JSON file otherwise (development only).
@@ -754,11 +754,11 @@ app.get('/blog', async (req, res) => {
       <a class="read-more" href="/blog/${esc(p.slug)}">Read article →</a>
     </article>`).join('');
   res.send(pageShell({
-    title: 'Digital Marketing Blog — Digiirada, Delhi NCR',
+    title: 'Digital Marketing Blog | Digiirada, Delhi NCR',
     description: 'Practical SEO, Google Ads, Meta Ads and local marketing guides for Indian businesses, from Digiirada.',
     canonical: `${SITE_URL}/blog`,
     body: `<p class="eyebrow">Digiirada Blog</p><h1 class="blog-h1">Learn marketing that brings customers.</h1>
-      <p class="lead">Practical guides on SEO, Google Ads, Meta Ads and local growth — written for business owners, not marketers.</p>
+      <p class="lead">Practical guides on SEO, Google Ads, Meta Ads and local growth, written for business owners, not marketers.</p>
       <div class="post-grid">${cards || '<p>No posts yet. Check back soon.</p>'}</div>`,
   }));
 });
@@ -767,7 +767,7 @@ app.get('/blog/:slug', async (req, res) => {
   const post = await db.getPostBySlug(req.params.slug);
   if (!post || post.status !== 'published') {
     return res.status(404).send(pageShell({
-      title: 'Post not found — Digiirada Blog', description: 'This article could not be found.',
+      title: 'Post not found | Digiirada Blog', description: 'This article could not be found.',
       canonical: `${SITE_URL}/blog`,
       body: '<h1 class="blog-h1">Article not found</h1><p class="lead">It may have moved. <a href="/blog">Browse all articles →</a></p>',
     }));
@@ -797,7 +797,7 @@ app.get('/blog/:slug', async (req, res) => {
       acceptedAnswer: { '@type': 'Answer', text: f.caption } })),
   } : null;
   res.send(pageShell({
-    title: post.seo_title || `${post.title} — Digiirada`,
+    title: post.seo_title || `${post.title} | Digiirada`,
     description: post.seo_description || post.excerpt,
     canonical: `${SITE_URL}/blog/${post.slug}`,
     extraHead: (post.cover_image ? `<meta property="og:image" content="${SITE_URL}${esc(post.cover_image)}">` : '') + `<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>` + (faqSchema ? `<script type="application/ld+json">${JSON.stringify(faqSchema).replace(/</g, '\\u003c')}</script>` : ''),
@@ -813,7 +813,7 @@ app.get('/blog/:slug', async (req, res) => {
       ${related}
       <div class="post-cta">
         <h2>Want this done for your business?</h2>
-        <p>Get a free audit of your website, ads and Google presence — with honest next steps.</p>
+        <p>Get a free audit of your website, ads and Google presence, with honest next steps.</p>
         <a class="btn" href="/#contact">Get my free audit →</a>
       </div>`,
   }));
@@ -822,7 +822,7 @@ app.get('/blog/:slug', async (req, res) => {
 app.get('/services/:slug', (req, res) => {
   const page = services[req.params.slug];
   if (!page) return res.status(404).send(pageShell({
-    title: 'Service not found — Digiirada', description: 'This service page could not be found.',
+    title: 'Service not found | Digiirada', description: 'This service page could not be found.',
     canonical: `${SITE_URL}/`, body: '<h1 class="blog-h1">Page not found</h1><p class="lead"><a href="/">Back to homepage</a></p>',
   }));
   const schema = {
@@ -841,7 +841,7 @@ app.get('/services/:slug', (req, res) => {
 
 
 app.get('/about/*', (req, res) => res.status(404).send(pageShell({
-  title: 'Page not found — Digiirada', description: 'This page could not be found.',
+  title: 'Page not found | Digiirada', description: 'This page could not be found.',
   canonical: `${SITE_URL}/`, body: '<h1 class="blog-h1">Page not found</h1><p class="lead"><a href="/">Back to homepage</a></p>',
 })));
 

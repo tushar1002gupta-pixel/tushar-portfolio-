@@ -17,7 +17,7 @@ function cta() {
 
 const services = {
   'local-seo-delhi': {
-    title: 'Local SEO Services in Delhi NCR — Digiirada',
+    title: 'Local SEO Services in Delhi NCR | Digiirada',
     description: 'Local SEO for Delhi NCR clinics, coaching centres, showrooms and service businesses: Google Business Profile, Maps ranking, reviews and local pages. Founder-led, transparent reporting.',
     h1: 'Local SEO services in Delhi NCR',
     body: `
@@ -45,7 +45,7 @@ ${faq([
 ${cta()}`,
   },
   'google-ads-management': {
-    title: 'Google Ads Management for Delhi NCR Businesses — Digiirada',
+    title: 'Google Ads Management for Delhi NCR Businesses | Digiirada',
     description: 'Google Search Ads management for clinics, coaching centres, real estate and local services in Delhi NCR. Conversion tracking first, location guardrails, monthly cost-per-lead reporting.',
     h1: 'Google Ads management',
     body: `
@@ -71,7 +71,7 @@ ${faq([
 ${cta()}`,
   },
   'meta-ads-management': {
-    title: 'Meta Ads Management (Facebook & Instagram) — Digiirada',
+    title: 'Meta Ads Management (Facebook & Instagram) | Digiirada',
     description: 'Facebook and Instagram ads for Delhi NCR businesses: lead ads, click-to-WhatsApp campaigns, admission-season and offer campaigns, with creative review and cost-per-lead reporting.',
     h1: 'Meta Ads management',
     body: `
@@ -97,7 +97,7 @@ ${faq([
 ${cta()}`,
   },
   'seo-services': {
-    title: 'SEO Services in Delhi NCR — Digiirada',
+    title: 'SEO Services in Delhi NCR | Digiirada',
     description: 'SEO for Delhi NCR businesses: technical fixes, service and location pages, content that answers real customer questions, and Search Console reporting you can read.',
     h1: 'SEO services',
     body: `
@@ -120,7 +120,7 @@ ${cta()}`,
 };
 
 const author = {
-  title: 'About Tushar Gupta — Founder, Digiirada',
+  title: 'About Tushar Gupta, Founder, Digiirada',
   description: 'Tushar Gupta founded Digiirada, a Delhi NCR digital marketing agency for SEO, Google Ads, Meta Ads and local search. Google Skillshop and HubSpot Academy certified.',
   h1: 'About Tushar Gupta',
   body: `
