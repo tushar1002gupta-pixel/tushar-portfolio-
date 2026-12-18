@@ -52,3 +52,11 @@
 .post-body th,.post-body td{border:1px solid #35617c}
 .post-body th{background:rgba(255,210,63,.2);color:#fff}
 .table-wrap{border:1px solid #35617c;background:rgba(255,255,255,.02)}
+
+.related-posts{margin:36px 0 8px;border:1px solid #35617c;border-radius:16px;padding:20px 24px;background:rgba(255,255,255,.03)}
+.related-posts h2{margin:0 0 12px;font-size:22px}
+.related-posts ul{list-style:none;margin:0;padding:0}
+.related-posts li{padding:10px 0;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.related-posts li:first-child{border-top:0}
+.related-posts a{color:#ffd23f;font-weight:700;text-decoration:none}
+.related-posts span{color:var(--muted);font-size:13px}

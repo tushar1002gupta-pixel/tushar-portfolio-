@@ -719,7 +719,7 @@ function pageShell({ title, description, canonical, body, extraHead = '' }) {
 <meta property="og:url" content="${esc(canonical)}">
 <link rel="icon" href="/favicon.png">
 <link rel="stylesheet" href="/style.css">
-<link rel="stylesheet" href="/blog.css?v=3">
+<link rel="stylesheet" href="/blog.css?v=4">
 ${extraHead}
 </head><body>
 <header class="nav">
@@ -785,6 +785,12 @@ app.get('/blog/:slug', async (req, res) => {
     datePublished: post.published_at, mainEntityOfPage: `${SITE_URL}/blog/${post.slug}`,
   };
   const faqs = (post.blocks || []).filter((b) => b.type === 'faq');
+  // Every article links to every other published article (owner rule, 18 Dec 2026).
+  const others = (await db.listPosts()).filter((x) => x.slug !== post.slug);
+  const related = others.length ? `<nav class="related-posts" aria-label="More articles">
+        <h2>Read next</h2>
+        <ul>${others.map((x) => `<li><a href="/blog/${esc(x.slug)}">${esc(x.title)}</a><span>${esc(x.category)}</span></li>`).join('')}</ul>
+      </nav>` : '';
   const faqSchema = faqs.length ? {
     '@context': 'https://schema.org', '@type': 'FAQPage',
     mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.text,
@@ -804,6 +810,7 @@ app.get('/blog/:slug', async (req, res) => {
       <article class="post-body">${renderBlocks(post.blocks)}</article>
       ${adSlot}
       ${post.tags?.length ? `<p class="post-tags">${post.tags.map((t) => `<span>#${esc(t)}</span>`).join(' ')}</p>` : ''}
+      ${related}
       <div class="post-cta">
         <h2>Want this done for your business?</h2>
         <p>Get a free audit of your website, ads and Google presence — with honest next steps.</p>
