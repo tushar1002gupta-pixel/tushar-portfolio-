@@ -1,0 +1,1 @@
+{"dependencies":{"express":"^4.21.2","pg":"^8.13.1"},"description":"Professional full-stack website for Digiirada — frontend, backend API and lead storage. Free-hosting ready.","engines":{"node":">=18"},"main":"server.js","name":"digiirada-website","scripts":{"dev":"node --watch server.js","start":"node server.js"},"type":"commonjs","version":"1.0.0"}

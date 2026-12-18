@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Digiirada Admin</title>
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/admin.css">
+</head>
+<body>
+<header class="nav">
+  <a class="logo" href="/"><img class="logo-mark-img" src="/logo-mark.png" alt="Digiirada logo"><span class="logo-word">Digi irada</span> <small class="admin-tag">ADMIN</small></a>
+  <div id="userBar" class="user-bar" hidden>
+    <span id="userInfo"></span>
+    <a href="/" target="_blank" rel="noopener">View site ↗</a>
+    <button id="logoutBtn" class="btn btn-small btn-ghost">Log out</button>
+  </div>
+</header>
+
+<!-- LOGIN / SETUP -->
+<main id="authView" class="auth-wrap" hidden>
+  <div class="auth-card">
+    <h1 id="authTitle">Log in</h1>
+    <p id="authHint" class="muted"></p>
+    <form id="authForm">
+      <label id="nameField" hidden>Your name<input name="name" autocomplete="name"></label>
+      <label>Email<input name="email" type="email" required autocomplete="email"></label>
+      <label>Password<input name="password" type="password" required autocomplete="current-password"></label>
+      <label id="setupKeyField" hidden>Setup key <small>(ADMIN_TOKEN from hosting settings)</small>
+        <input name="setupKey" autocomplete="off"></label>
+      <button class="btn btn-wide" type="submit" id="authSubmit">Log in</button>
+      <p class="form-msg" role="status"></p>
+    </form>
+  </div>
+</main>
+
+<!-- APP -->
+<main id="appView" class="admin-wrap" hidden>
+  <nav class="admin-tabs" id="adminTabs">
+    <button data-tab="dashboard" class="active">Dashboard</button>
+    <button data-tab="posts">Blog Posts</button>
+    <button data-tab="editor">Write Post</button>
+    <button data-tab="leads" data-roles="admin,editor">Leads</button>
+    <button data-tab="subscribers" data-roles="admin,editor">Subscribers</button>
+    <button data-tab="users" data-roles="admin">Users &amp; Access</button>
+    <button data-tab="plugins" data-roles="admin">Plugins &amp; Integrations</button>
+    <button data-tab="account">My Account</button>
+  </nav>
+
+  <section data-panel="dashboard">
+    <h1>Dashboard</h1>
+    <div class="stat-grid" id="statGrid"></div>
+    <p class="muted" id="roleHint"></p>
+  </section>
+
+  <section data-panel="posts" hidden>
+    <div class="panel-head"><h1>Blog Posts</h1><button class="btn" id="newPostBtn">+ New post</button></div>
+    <div id="postList" class="list"></div>
+  </section>
+
+  <section data-panel="editor" hidden>
+    <h1 id="editorTitle">Write a post</h1>
+    <form id="postForm" class="editor-form">
+      <input type="hidden" name="id">
+      <label>Title *<input name="title" required placeholder="e.g. How to get more calls from Google in Delhi"></label>
+      <div class="two">
+        <label>Category<input name="category" placeholder="SEO / Google Ads / Meta Ads / Local SEO"></label>
+        <label>Tags <small>(comma separated)</small><input name="tags" placeholder="SEO, Delhi, Local Business"></label>
+      </div>
+      <label>Short summary (excerpt)<textarea name="excerpt" rows="2" placeholder="2 lines that make people click…"></textarea></label>
+      <label>Cover image URL <small>(optional)</small><input name="cover_image" placeholder="https://…"></label>
+      <div class="two">
+        <label>SEO title <small>(optional)</small><input name="seo_title"></label>
+        <label>URL slug <small>(optional)</small><input name="slug" placeholder="auto-from-title"></label>
+      </div>
+      <label>SEO description <small>(optional)</small><input name="seo_description"></label>
+
+      <h2 class="blocks-title">Content blocks</h2>
+      <p class="muted">Build the article block by block — heading, paragraph, list, image, quote, button. Use ↑ ↓ to reorder.</p>
+      <div id="blocks"></div>
+      <div class="add-blocks">
+        <button type="button" data-add="heading">+ Heading</button>
+        <button type="button" data-add="paragraph">+ Paragraph</button>
+        <button type="button" data-add="list">+ List</button>
+        <button type="button" data-add="image">+ Image</button>
+        <button type="button" data-add="quote">+ Quote</button>
+        <button type="button" data-add="button">+ Button</button>
+        <button type="button" data-add="divider">+ Divider</button>
+      </div>
+
+      <div class="editor-actions">
+        <label>Status
+          <select name="status" id="statusSelect">
+            <option value="draft">Draft (only team sees it)</option>
+            <option value="pending">Submit for review</option>
+            <option value="published">Publish now</option>
+          </select>
+        </label>
+        <button class="btn" type="submit">Save post</button>
+        <button class="btn btn-ghost" type="button" id="previewBtn">Preview</button>
+      </div>
+      <p class="form-msg" role="status"></p>
+      <div id="previewBox" class="preview-box" hidden></div>
+    </form>
+  </section>
+
+  <section data-panel="leads" hidden>
+    <h1>Leads <small class="muted">(free-audit form)</small></h1>
+    <div id="leadList" class="list"></div>
+  </section>
+
+  <section data-panel="subscribers" hidden>
+    <div class="panel-head"><h1>Email Subscribers</h1>
+      <a class="btn" href="/api/admin/subscribers.csv">Download CSV</a></div>
+    <p class="muted">Import this CSV into Mailchimp, Brevo, ConvertKit or any email tool — or connect a webhook in Plugins so new subscribers sync automatically.</p>
+    <div id="subscriberList" class="list"></div>
+  </section>
+
+  <section data-panel="users" hidden>
+    <h1>Users &amp; Access</h1>
+    <p class="muted"><strong>Admin</strong> — everything. <strong>Editor</strong> — write &amp; publish any post, view leads.
+      <strong>Author</strong> — write own drafts and submit for review; cannot publish. Give a writer “Author” access.</p>
+    <form id="userForm" class="inline-form">
+      <label>Name<input name="name" required></label>
+      <label>Email<input name="email" type="email" required></label>
+      <label>Role
+        <select name="role"><option value="author">Author (writer)</option>
+        <option value="editor">Editor</option><option value="admin">Admin</option></select>
+      </label>
+      <button class="btn" type="submit">Give access</button>
+      <p class="form-msg" role="status"></p>
+    </form>
+    <div id="userList" class="list"></div>
+  </section>
+
+  <section data-panel="plugins" hidden>
+    <h1>Plugins &amp; Integrations</h1>
+    <p class="muted">Turn a plugin on, paste your ID, save — it goes live on the website immediately. No code, no reinstall.</p>
+    <form id="pluginsForm" class="plugins-form"></form>
+  </section>
+
+  <section data-panel="account" hidden>
+    <h1>My Account</h1>
+    <form id="passwordForm" class="editor-form narrow">
+      <label>Current password<input name="currentPassword" type="password" required autocomplete="current-password"></label>
+      <label>New password<input name="newPassword" type="password" required autocomplete="new-password"></label>
+      <button class="btn" type="submit">Change password</button>
+      <p class="form-msg" role="status"></p>
+    </form>
+  </section>
+</main>
+
+<script src="/admin.js" defer></script>
+</body>
+</html>
