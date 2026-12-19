@@ -163,60 +163,6 @@ async function initDb() {
     }
   }
 
-
-  // One-time seed: article 2 (19 Dec 2026). Removed after publishing.
-  const article2 = {
-  slug: 'google-ai-overviews-local-business',
-  title: 'How to Show Up in Google AI Overviews as a Local Business',
-  excerpt: 'Google says there is no special AI markup to add. A local business shows up in AI Overviews when its pages are indexed, its Business Profile is complete, and its website answers the questions customers actually ask. Here is the order to do that work in.',
-  category: 'Local SEO',
-  tags: ['Google AI Overviews', 'AI Mode', 'Local SEO', 'Google Business Profile', 'Delhi'],
-  cover_image: '/images/google-ai-overviews-local-business.webp',
-  cover_alt: 'Smartphone on a Delhi dental clinic reception counter showing an AI search answer card with a map pin and star ratings, with the clinic owner working on a laptop behind the counter',
-  status: 'published',
-  author_name: 'Tushar Gupta',
-  seo_title: 'How to Show Up in Google AI Overviews as a Local Business',
-  seo_description: 'No special AI markup exists. To show up in Google AI Overviews, a local business needs indexed pages, a complete Business Profile and website answers to real customer questions. Steps for Indian businesses.',
-  published_at: '2026-12-19T06:15:00.000Z',
-  blocks: [
-    { type: 'paragraph', text: 'To show up in Google AI Overviews, your business needs two things working at the same time: website pages that Google has indexed and can quote, and a Google Business Profile with complete, current details. Google states this plainly in its [guide to generative AI features on Search](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide), checked on 19 December 2026. There is no separate AI submission form, no special file to upload, and no markup that buys a place in the answer.' },
-    { type: 'paragraph', text: 'That sounds anticlimactic if someone has pitched you a GEO package. It is also good news for a clinic in Rohini or a coaching institute in Laxmi Nagar. The work that helps here is the same work that helps you rank in normal results and on Maps, and most of it costs time rather than money.' },
-    { type: 'heading', text: 'What does Google require before a page can appear?' },
-    { type: 'paragraph', text: 'Google lists one hard requirement. A page must be indexed and eligible to be shown in Google Search with a snippet. Your site also has to be included in Search generative AI features in Search Console, which is the default setting unless someone changed it.' },
-    { type: 'paragraph', text: 'Two settings quietly break this. A noindex tag removes the page from Search altogether. A nosnippet tag, or max-snippet set to 0, stops Google from quoting your text, and a page Google cannot quote cannot support an AI answer. Some website builders and SEO plugins add these tags site-wide during a redesign and nobody notices. If your service pages never appear in any result, check for those tags before paying for anything else. Our earlier guide on a [business not showing on Google Maps](/blog/business-not-showing-on-google-maps) covers the profile side of the same problem.' },
-    { type: 'paragraph', text: 'Meeting the requirement does not guarantee a mention. Google decides query by query whether an AI Overview appears at all, and which pages support it. Anyone who promises a citation by a fixed date is guessing.' },
-    { type: 'heading', text: 'Why would an AI answer mention a local business?' },
-    { type: 'paragraph', text: 'Google says AI responses can include information about local businesses, and that keeping your Google Business Profile details current helps your services stay visible in AI responses and in other Search results. The local ranking system underneath still runs on the three factors Google names in its [Business Profile help page](https://support.google.com/business/answer/7091?hl=en-gb): relevance, distance and prominence. Relevance is how well your profile matches the search. Distance is how far you are from the person searching. Prominence covers how well known the business is, including how many websites link to it and how many reviews it has.' },
-    { type: 'paragraph', text: 'AI Overviews also run extra related searches behind the scenes. Google calls this query fan-out. A search like "best dentist near me for root canal" can fan out into questions about root canal cost in the area, how many sittings it takes, and whether clinics nearby open on Sunday. Your homepage will rarely answer those. A page about root canal treatment at your clinic, with the fee range you actually charge and your Sunday hours in plain text, can.' },
-    { type: 'heading', text: 'What should your Business Profile say?' },
-    { type: 'paragraph', text: 'Treat the profile as the source Google copies from. If a detail is missing there, the AI answer has nothing accurate to repeat.' },
-    { type: 'list', text: 'Primary category set to the most specific option that fits, for example Dental clinic rather than Medical clinic\nEvery service listed by name, with prices where you are willing to publish them\nOpening hours kept current, including holiday and Sunday hours\nAddress and map pin checked against your actual entrance, which matters in markets where one building holds forty shops\nPhotos of the real premises, the team and the work, added regularly\nReviews answered, including the unhappy ones, in a tone you would use at the counter' },
-    { type: 'paragraph', text: 'Google says businesses with complete and accurate information are more likely to show in local results, and that more reviews with positive ratings can help local ranking. Ask for reviews after the work is done and the customer is satisfied. Do not offer a discount in exchange for a five-star rating. Apart from breaking Google rules, a wall of identical praise reads as bought, to customers and to systems alike.' },
-    { type: 'heading', text: 'What should your website pages answer?' },
-    { type: 'paragraph', text: 'Write one page per service you want enquiries for, in the words customers use on the phone. A page titled "Our Services" with four lines and a stock photo gives Google almost nothing to quote. A page about Class 10 maths coaching in Laxmi Nagar that states batch timings, monthly fees, class size and the nearest metro station gives an AI answer several facts it can use, each tied to your business.' },
-    { type: 'paragraph', text: 'Put the facts in text, not only inside images. Many Indian businesses publish their price list as a WhatsApp poster or a scanned rate card. People can read that. Google mostly cannot. Type the same prices into the page below the image.' },
-    { type: 'paragraph', text: 'Keep the business name, address and phone number identical on the website and the profile. If the profile says one mobile number and the website footer says an old landline, Google has to guess which is current, and guessing usually means showing neither with confidence. This is the unglamorous part of [local SEO services in Delhi](/services/local-seo-delhi), and it is where most small sites lose ground.' },
-    { type: 'table', text: 'Where Google looks | What to put there | Gap we see often\nGoogle Business Profile | Category, services, hours, photos, reviews | Services left blank, hours unchanged since the profile was created\nService pages on your website | What it costs, how long it takes, who it suits, where you are | One combined services page with no prices and no locality\nReviews | Steady genuine reviews, answered by the owner | A burst of reviews from one month, then silence for a year\nRest of the web | Same name, address and phone on directories and social profiles | Old address still listed on two directories after a move' },
-    { type: 'heading', text: 'What can you skip?' },
-    { type: 'paragraph', text: 'Google names several things you do not need for its AI features. You do not need an llms.txt file or any other machine-readable AI file, because Google Search does not use them. You do not need special schema markup for AI Overviews, although normal structured data still helps with rich results. You do not need to chop your pages into tiny chunks, and you do not need to rewrite pages in a special style for AI systems, since they understand synonyms and general meaning.' },
-    { type: 'paragraph', text: 'Google also warns against chasing inauthentic mentions across blogs and forums. Paid praise planted on sites nobody reads is a weak signal and a real risk. One honest mention in a local publication your customers actually open is worth more.' },
-    { type: 'heading', text: 'How do you check whether any of this worked?' },
-    { type: 'paragraph', text: 'Use Search Console. Google reports generative AI feature performance there, so you can see whether your pages earn impressions and clicks from AI Overviews and AI Mode instead of relying on screenshots. Search your own service plus your locality from time to time as well, and note the date and what was cited. Results vary by location and by person, so treat a single check as a sample, not a verdict.' },
-    { type: 'paragraph', text: 'Give it weeks, not days. A new page has to be crawled and indexed before it can support any answer, and a profile with fresh reviews builds prominence slowly. If you want a second pair of eyes on where your business stands, start with a [free website audit](/#contact) or read what our [SEO services](/services/seo-services) cover. Either way, fix the profile and the service pages first. That is the part Google has actually asked for.' },
-    { type: 'heading', text: 'Frequently asked questions' },
-    { type: 'faq', text: 'Is there a form to submit my business to Google AI Overviews?', caption: 'No. Google says a page must be indexed and eligible to show in Search with a snippet. There is no separate submission for AI Overviews or AI Mode.' },
-    { type: 'faq', text: 'Does llms.txt help my business appear in AI Overviews?', caption: 'Not on Google. Google states that its Search does not use llms.txt or other AI text files. Keep the effort for your profile and service pages instead.' },
-    { type: 'faq', text: 'I have no website. Can my business still show up?', caption: 'Your Business Profile can still appear in local results, and Google says current profile details help visibility in AI responses. A website adds pages Google can quote for cost and service questions, so it widens what you can be cited for.' },
-    { type: 'faq', text: 'How long does it take to get mentioned in an AI Overview?', caption: 'There is no fixed timeline and no guarantee. Pages must be indexed first, and Google decides per query whether an AI Overview appears. Measure impressions in Search Console over weeks.' },
-    { type: 'faq', text: 'Do reviews affect AI Overview mentions?', caption: 'Reviews feed prominence, one of the three local ranking factors Google names, and Google says more reviews and positive ratings can help local ranking. Answer reviews rather than ignoring them.' },
-    { type: 'faq', text: 'Should I pay an agency for GEO or AEO packages?', caption: 'Ask what the package does that normal local SEO does not. Google says no special markup or AI file is required, so the honest work is profile accuracy, useful service pages and genuine reviews.' },
-  ],
-};
-  if (!(await db.getPostBySlug(article2.slug))) {
-    await db.createPost(article2);
-    console.log(`Published article: ${article2.slug}`);
-  }
-
   // Optional first admin from environment
   if (process.env.ADMIN_EMAIL && process.env.ADMIN_PASSWORD) {
     const users = await db.listUsers();
@@ -900,6 +846,20 @@ app.get('/services/:slug', (req, res) => {
 });
 
 
+/* Free guide landing pages (lead magnets for Instagram comment keywords).
+   HTML lives in public/guides/<slug>.html, PDF in public/guides/<slug>-guide.pdf */
+app.get('/guides/:slug', (req, res, next) => {
+  if (req.params.slug.includes('.')) return next(); // PDF/assets served by static
+  const slug = req.params.slug.replace(/[^a-z0-9-]/gi, '');
+  const file = path.join(__dirname, 'public', 'guides', `${slug}.html`);
+  if (!slug || !fs.existsSync(file)) return res.status(404).send(pageShell({
+    title: 'Guide not found | Digiirada', description: 'This guide could not be found.',
+    canonical: `${SITE_URL}/`, body: '<h1 class="blog-h1">Page not found</h1><p class="lead"><a href="/">Back to homepage</a></p>',
+  }));
+  res.setHeader('Cache-Control', 'no-cache');
+  res.sendFile(file);
+});
+
 app.get('/about/*', (req, res) => res.status(404).send(pageShell({
   title: 'Page not found | Digiirada', description: 'This page could not be found.',
   canonical: `${SITE_URL}/`, body: '<h1 class="blog-h1">Page not found</h1><p class="lead"><a href="/">Back to homepage</a></p>',
@@ -914,8 +874,14 @@ app.get('/images/:name', (req, res) => {
 
 app.get('/sitemap.xml', async (req, res) => {
   const posts = await db.listPosts();
+  let guideUrls = [];
+  try {
+    guideUrls = fs.readdirSync(path.join(__dirname, 'public', 'guides'))
+      .filter((f) => f.endsWith('.html'))
+      .map((f) => `${SITE_URL}/guides/${f.replace(/\.html$/, '')}`);
+  } catch { /* no guides yet */ }
   const urls = [`${SITE_URL}/`, `${SITE_URL}/blog`, ...Object.keys(services).map((slug) => `${SITE_URL}/services/${slug}`),
-    ...posts.map((p) => `${SITE_URL}/blog/${p.slug}`)];
+    ...guideUrls, ...posts.map((p) => `${SITE_URL}/blog/${p.slug}`)];
   res.setHeader('Content-Type', 'application/xml');
   res.send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${
     urls.map((u) => `  <url><loc>${esc(u)}</loc><changefreq>weekly</changefreq></url>`).join('\n')}\n</urlset>`);
